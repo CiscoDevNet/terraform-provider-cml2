@@ -45,9 +45,9 @@ jobs:
     outputs:
       run: ${{ steps.filter.outputs.run }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: filter
-        uses: dorny/paths-filter@v4
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         with:
           filters: |
             run:
@@ -72,9 +72,9 @@ jobs:
         if: needs.changes.outputs.run != 'true'
         run: echo "docs-only change; skipping build"
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: needs.changes.outputs.run == 'true'
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         if: needs.changes.outputs.run == 'true'
         with:
           go-version-file: go.mod
@@ -93,9 +93,9 @@ jobs:
         if: needs.changes.outputs.run != 'true'
         run: echo "docs-only change; skipping tidy checks"
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: needs.changes.outputs.run == 'true'
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         if: needs.changes.outputs.run == 'true'
         with:
           go-version-file: go.mod
@@ -147,14 +147,14 @@ jobs:
         if: needs.changes.outputs.run != 'true'
         run: echo "docs-only change; skipping go generate"
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: needs.changes.outputs.run == 'true'
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         if: needs.changes.outputs.run == 'true'
         with:
           go-version-file: go.mod
           cache: true
-      - uses: hashicorp/setup-terraform@v4
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         if: needs.changes.outputs.run == 'true'
       - if: needs.changes.outputs.run == 'true'
         run: go generate ./...
@@ -192,16 +192,16 @@ jobs:
         if: needs.changes.outputs.run != 'true'
         run: echo "docs-only change; skipping acceptance tests"
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: needs.changes.outputs.run == 'true'
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         if: needs.changes.outputs.run == 'true'
         with:
           go-version-file: go.mod
           cache: true
       - if: needs.changes.outputs.run == 'true'
         run: go mod download
-      - uses: hashicorp/setup-terraform@v4
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         if: needs.changes.outputs.run == 'true'
         with:
           terraform_version: ${{ matrix.terraform }}
